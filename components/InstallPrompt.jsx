@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { BASE } from '../lib/base';
 
 // Registra el service worker y ofrece instalar la app en el celular.
 export default function InstallPrompt() {
@@ -8,7 +9,7 @@ export default function InstallPrompt() {
   const [hide, setHide] = useState(true);
 
   useEffect(() => {
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register(`${BASE}/sw.js`).catch(() => {});
     const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
     let dismissed = false;
     try { dismissed = localStorage.getItem('ba_install_no') === '1'; } catch {}

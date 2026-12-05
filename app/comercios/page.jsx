@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { BASE } from '../../lib/base';
 import Link from 'next/link';
 import Shell from '../../components/Shell';
 import Login from '../../components/Login';
@@ -50,7 +51,7 @@ export default function Comercios() {
         {user === undefined ? null : user ? (
           <div className="panel"><h2>Ya entraste como {user.email}</h2><p className="lead">Completá o actualizá la ficha de tu local.</p><Link className="btn" href="/comercios/mi-local" style={{ textDecoration: 'none' }}>Ir a mi local →</Link></div>
         ) : (
-          <Login next="/comercios/mi-local" title="Registrá tu local" demoHint="En modo demo entrás directo con cualquier mail." onDone={() => (location.href = '/comercios/mi-local')} />
+          <Login next="/comercios/mi-local" title="Registrá tu local" demoHint="En modo demo entrás directo con cualquier mail." onDone={() => (location.href = BASE + '/comercios/mi-local')} />
         )}
       </section>
     </Shell>

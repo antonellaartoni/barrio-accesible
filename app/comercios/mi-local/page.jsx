@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { BASE } from '../../../lib/base';
 import Link from 'next/link';
 import Shell from '../../../components/Shell';
 import { getUser, signOut, getMyPlace, savePlace, uploadPlacePhoto } from '../../../lib/data';
@@ -74,7 +75,7 @@ export default function MiLocal() {
   const groups = Object.keys(NEEDS).map(n => [n, FEATURES.filter(f => f.need === n)]);
   const count = Object.values(p.features).filter(Boolean).length;
   return (
-    <Shell user={user} onSignOut={async () => { await signOut(); location.href = '/comercios'; }}>
+    <Shell user={user} onSignOut={async () => { await signOut(); location.href = BASE + '/comercios'; }}>
       <form onSubmit={save} className="panel">
         <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
           <h2>{p.id ? 'Mi local' : 'Cargá tu local'}</h2>

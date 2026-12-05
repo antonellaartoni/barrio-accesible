@@ -1,13 +1,14 @@
 import 'leaflet/dist/leaflet.css';
 import './globals.css';
 import InstallPrompt from '../components/InstallPrompt';
+import { BASE } from '../lib/base';
 
 export const metadata = {
   title: 'Barrio Accesible',
   description: 'Lugares accesibles, guía por voz y reportes de barreras en tu barrio.',
-  manifest: '/manifest.webmanifest',
+  manifest: `${BASE}/manifest.webmanifest`,
   appleWebApp: { capable: true, title: 'Barrio Accesible', statusBarStyle: 'default' },
-  icons: { icon: '/icons/icon-192.png', apple: '/icons/apple-touch-icon.png' },
+  icons: { icon: `${BASE}/icons/icon-192.png`, apple: `${BASE}/icons/apple-touch-icon.png` },
 };
 
 export const viewport = {

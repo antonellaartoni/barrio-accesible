@@ -10,6 +10,8 @@ Stack: Next.js 14 + Supabase (base de datos, login por mail y fotos) + Leaflet c
 
 Sin las variables de Supabase, la app funciona en **modo demo** (todo se guarda en el navegador), ideal para mostrarla.
 
+**Demo:** https://antonellaartoni.github.io/barrio-accesible/ (modo demo, se publica sola con cada push a `main` desde `.github/workflows/pages.yml`). Para probar el build de Pages en local: `GITHUB_PAGES=true npm run build` genera la carpeta `out/`.
+
 ---
 
 ## Probar en tu compu
